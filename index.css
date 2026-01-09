@@ -1,0 +1,293 @@
+
+
+
+:root {
+    --header-color: #2B6CB0;
+    --background-color: #F7F7F7;
+    --white-color: #FFFFFF;
+    --content-max-width: 800px;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* use border-box everywhere so padding doesn't increase element width */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    margin: 0 auto;
+    /* prevent horizontal overflow when forcing full-viewport elements */
+    overflow-x: hidden;
+}
+
+.content {
+    max-width: var(--content-max-width);
+    width: 100%;
+    display: flex;
+}
+
+/* allow flex children to wrap and shrink so content doesn't overflow */
+.content {
+    flex-wrap: wrap;
+}
+.content > * {
+    min-width: 0;
+}
+
+.top-bar-content {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 1em;
+    color: var(--white-color);
+}
+
+.top-bar {
+    height: 50px;
+    background-color: var(--header-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 1em;
+    padding-top: 1em;
+}
+
+.header {
+    height: 10vh;
+    background-color: var(--header-color);
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    width: 100%;
+    padding-left: 5em;
+    padding-right: 5em;
+    color: var(--white-color);
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 25%;
+    align-items: center;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-color);
+    border: none;
+    gap: 0;
+}
+
+.header-spacer-container {
+    min-height: 5em;
+    min-width: 100%;
+    background-color: var(--background-color);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-spacer {
+    height: 100%;
+    width: 100%;
+    background-color: var(--header-color);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.content-spacer-container-1 {
+    min-height: 5em;
+    min-width: 100%;
+    background-color: var(--white-color);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    position: relative;
+    overflow: hidden;
+}
+
+.content-spacer-1 {
+    height: 100%;
+    width: 100%;
+    background-color: var(--background-color);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.content-spacer-container-2 {
+    min-height: 5em;
+    min-width: 100%;
+    background-color: var(--background-color);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    position: relative;
+    overflow: hidden;
+}
+
+.content-spacer-2 {
+    height: 100%;
+    width: 100%;
+    background-color: var(--white-color);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.footer-spacer-container {
+    min-height: 5em;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: linear-gradient(
+        to bottom right,
+        var(--white-color) 50%,
+        var(--header-color) 50%
+    );
+}
+
+.footer-spacer {
+  height: 100%;
+  width: 100%;
+  background-color: var(--white-color);
+  clip-path: polygon(0 0, 100% 0, -2% 102%);
+  display: block;
+}
+
+
+.main-text p{
+    /* prevent horizontal overflow and allow wrapping */
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+
+.main-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    max-width: none;
+    padding: 1em;
+    gap: 4em;
+    padding-top: 5em;
+    padding-left: 5em;
+    padding-right: 5em;
+    width: 100%;
+}
+
+.main-image {
+    flex: 0 0 auto;
+}
+.main-image img {
+    max-width: 20em;
+    height: auto;
+    display: block;
+}
+
+.main-text {
+    flex: 1 1 0;
+    min-width: 0; /* allows the text column to shrink below its content width */
+}
+
+.card-section {
+    background-color: var(--white-color);
+    width: 100vw;
+    padding-top: 5em;
+}
+
+.card-section-content {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 5em;
+    align-items: center;
+    gap: 1em;
+}
+
+.card {
+    max-width: 13em;
+    border: 1px solid #ccc;
+    padding: 1em;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 0.5em;
+}
+
+@media (max-width: 600px) {
+    .hamburger {
+        display: block;
+    }
+    
+    .menu-container {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background-color: var(--header-color);
+        width: 100%;
+        padding: 1em 0;
+        gap: 0;
+        align-items: flex-start;
+        padding-left: 1em;
+        z-index: 1000;
+    }
+    
+    .menu-container.active {
+        display: flex;
+    }
+    
+    .menu-container div {
+        color: white;
+        padding: 0.5em 0;
+        width: 100%;
+    }
+    
+    .top-bar {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .main-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-section-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.footer {
+    height: 50px;
+    background-color: var(--header-color);
+    padding-left: 5em;
+    padding-right: 5em;
+}
+
+.contact-section {
+    background-color: var(--white-color);
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border: none;
+    max-height: auto;
+}
